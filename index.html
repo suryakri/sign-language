@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>SilentBridge AI</title>
+
+  <!-- Mobile / fullscreen friendly -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#000000" />
+
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: black;
+      overflow: hidden;
+      width: 100%;
+      height: 100%;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    /* Main drawing canvas */
+    canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      display: block;
+      background: black;
+    }
+
+    /* Error / status overlay */
+    #err {
+      position: fixed;
+      top: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      max-width: 90vw;
+      padding: 10px 14px;
+      font-size: 14px;
+      background: rgba(120, 0, 0, 0.85);
+      color: white;
+      border-radius: 8px;
+      display: none;
+      z-index: 9999;
+      white-space: pre-wrap;
+    }
+
+    /* Keyboard help bubble */
+    #hint {
+      position: fixed;
+      top: 14px;
+      right: 14px;
+      padding: 8px 12px;
+      font-size: 13px;
+      background: rgba(0, 0, 0, 0.6);
+      color: white;
+      border-radius: 10px;
+      z-index: 999;
+      user-select: none;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Canvas where EVERYTHING is drawn -->
+  <canvas id="c"></canvas>
+
+  <!-- Error / loading messages -->
+  <div id="err"></div>
+
+  <!-- Keyboard instructions -->
+  <div id="hint">
+    E = Emergency · N = Normal · Q = Stop · F = Fullscreen
+  </div>
+
+  <!-- Main app -->
+  <script type="module" src="./app.js"></script>
+
+</body>
+</html>
